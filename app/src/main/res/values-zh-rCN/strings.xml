@@ -1,0 +1,52 @@
+<resources>
+    <!-- Simplified Chinese. The bundled Chinese font holds only the characters this file uses: a new text
+         needs its characters added to the font files (res/font/noto_sans_sc_*). The \n breaks the longer texts at a comma, where Chinese
+         reads best broken, rather than wherever the line runs out. -->
+    <string name="tagline_lead">配对，合成，</string>
+    <string name="tagline_highlight">闪耀光芒！</string>
+
+    <string name="how_to_play">玩法说明</string>
+    <string name="step_throw">按住扳机，\n向后拉，然后松开。</string>
+    <string name="step_merge">让相同的宝石相碰，\n合成新宝石。</string>
+    <string name="step_score">刷新高分，打出连击，\n惊喜不断！</string>
+    <string name="start">开始</string>
+
+    <string name="score">得分</string>
+    <string name="back_to_menu">返回菜单</string>
+    <string name="hint_description">捏住宝石向后拉，控制力度和方向，松开即可投出！</string>
+
+    <string name="game_over">游戏结束</string>
+    <string name="your_score">本局得分</string>
+    <string name="best_score">最高分</string>
+    <string name="top_gem">最佳宝石</string>
+    <string name="new_record">新纪录！</string>
+    <string name="replay">再玩一次</string>
+
+    <string name="gem_rose_quartz">粉晶</string>
+    <string name="gem_citrine">黄水晶</string>
+    <string name="gem_topaz">黄玉</string>
+    <string name="gem_sapphire">蓝宝石</string>
+    <string name="gem_emerald">祖母绿</string>
+    <string name="gem_ruby">红宝石</string>
+    <string name="gem_amethyst">紫水晶</string>
+    <string name="gem_diamond">钻石</string>
+
+    <string name="open_settings">设置</string>
+    <string name="open_exit">退出</string>
+
+    <string name="settings">设置</string>
+    <string name="language">语言</string>
+    <string name="sounds">音效</string>
+    <string name="music">音乐</string>
+    <string name="sky">天空</string>
+    <string name="on">开</string>
+    <string name="off">关</string>
+    <string name="done">完成</string>
+
+    <string name="exit_title">退出游戏？</string>
+    <string name="exit_message">游戏将会关闭，\n当前这一局不会被保存。</string>
+    <string name="exit_confirm">退出</string>
+    <string name="exit_cancel">取消</string>
+    <string name="raise_game">升高游戏</string>
+    <string name="lower_game">降低游戏</string>
+</resources>

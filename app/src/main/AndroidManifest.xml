@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <application
+        android:name=".platform.SpatialApplication"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_spatial_launcher"
+        android:label="@string/app_name"
+        android:localeConfig="@xml/locales_config"
+        android:roundIcon="@mipmap/ic_spatial_launcher"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.SpatialApp"
+        tools:targetApi="31">
+
+        <activity
+            android:name=".platform.LaunchActivity"
+            android:exported="true"
+            android:theme="@style/Theme.SpatialApp">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+            <!-- Default Stage Configuration: the app opens straight into full space -->
+
+            <!-- The unique name/id of the Stage -->
+            <meta-data
+                android:name="pico.spatial.stage.id"
+                android:value="GemsStage" />
+
+            <!-- Style of the Stage
+                "0": StageStyle.Automatic, determined by the system
+                "1": StageStyle.Mixed, virtual content over the real room's video see-through, lit by it
+                "2": StageStyle.Progressive, the immersion level blends the real room and the virtual scene
+                "3": StageStyle.Full, the virtual scene only; it needs a skybox and image-based lighting, or the room renders black
+             -->
+            <meta-data
+                android:name="pico.spatial.stage.style"
+                android:value="1" />
+
+        </activity>
+    </application>
+
+</manifest>

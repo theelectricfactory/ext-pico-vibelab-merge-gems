@@ -1,0 +1,215 @@
+#usda 1.0
+(
+    defaultPrim = "Root"
+    metersPerUnit = 1
+)
+
+def Xform "Root"
+{
+    def Xform "Cube"
+    {
+        def Material "DefaultMaterial" (
+            customData = {
+                bool applyToneMapping = 0
+                string blendingMode = "MASKED"
+                string cullingMode = "FRONT"
+                bool depthTest = 1
+                bool depthWrite = 1
+                string materialType = "SHADER_GRAPH"
+                float opacityThreshold = 0.5
+                string shaderGraphGuid = "48ce1480-dca2-47b2-a2cd-f4ae08f4bf98"
+            }
+        )
+        {
+            float inputs:EdgeNoise = 0.05
+            color3f inputs:GlowColor = (1, 0.9, 0.97)
+            float inputs:GlowIntensity = 1.6
+            float inputs:GlowWidth = 0.05
+            float inputs:NoiseScale = 5
+            float3 inputs:Origin = (0, 0, -1)
+            float inputs:Reveal = 1
+            asset inputs:SkyGradient = @../Textures/SkyGradient.png@
+            token outputs:mtlx:surface.connect = </Root/Cube/DefaultMaterial/UnlitSurface.outputs:out>
+            token outputs:spatial:vertex
+            float2 ui:nodegraph:subgraphOutputs:pos = (377.25, 102.75)
+
+            def Shader "UV"
+            {
+                uniform token info:id = "ND_texcoord_vector2"
+                float2 outputs:out
+            }
+
+            def Shader "Gradient"
+            {
+                uniform token info:id = "ND_image_color3"
+                asset inputs:file.connect = </Root/Cube/DefaultMaterial.inputs:SkyGradient>
+                float2 inputs:texcoord.connect = </Root/Cube/DefaultMaterial/UV.outputs:out>
+                color3f outputs:out
+            }
+
+            def Shader "Position"
+            {
+                uniform token info:id = "ND_position_vector3"
+                string inputs:space = "object"
+                float3 outputs:out
+            }
+
+            def Shader "Direction"
+            {
+                uniform token info:id = "ND_normalize_vector3"
+                float3 inputs:in.connect = </Root/Cube/DefaultMaterial/Position.outputs:out>
+                float3 outputs:out
+            }
+
+            def Shader "Facing"
+            {
+                uniform token info:id = "ND_dotproduct_vector3"
+                float3 inputs:in1.connect = </Root/Cube/DefaultMaterial/Direction.outputs:out>
+                float3 inputs:in2.connect = </Root/Cube/DefaultMaterial.inputs:Origin>
+                float outputs:out
+            }
+
+            def Shader "Away"
+            {
+                uniform token info:id = "ND_subtract_float"
+                float inputs:in1 = 1
+                float inputs:in2.connect = </Root/Cube/DefaultMaterial/Facing.outputs:out>
+                float outputs:out
+            }
+
+            def Shader "Distance"
+            {
+                uniform token info:id = "ND_multiply_float"
+                float inputs:in1.connect = </Root/Cube/DefaultMaterial/Away.outputs:out>
+                float inputs:in2 = 0.5
+                float outputs:out
+            }
+
+            def Shader "NoisePosition"
+            {
+                uniform token info:id = "ND_multiply_vector3FA"
+                float3 inputs:in1.connect = </Root/Cube/DefaultMaterial/Direction.outputs:out>
+                float inputs:in2.connect = </Root/Cube/DefaultMaterial.inputs:NoiseScale>
+                float3 outputs:out
+            }
+
+            def Shader "Noise"
+            {
+                uniform token info:id = "ND_noise3d_float"
+                float inputs:amplitude = 1
+                float inputs:pivot = 0
+                float3 inputs:position.connect = </Root/Cube/DefaultMaterial/NoisePosition.outputs:out>
+                float outputs:out
+            }
+
+            def Shader "Wobble"
+            {
+                uniform token info:id = "ND_multiply_float"
+                float inputs:in1.connect = </Root/Cube/DefaultMaterial/Noise.outputs:out>
+                float inputs:in2.connect = </Root/Cube/DefaultMaterial.inputs:EdgeNoise>
+                float outputs:out
+            }
+
+            def Shader "Warped"
+            {
+                uniform token info:id = "ND_add_float"
+                float inputs:in1.connect = </Root/Cube/DefaultMaterial/Distance.outputs:out>
+                float inputs:in2.connect = </Root/Cube/DefaultMaterial/Wobble.outputs:out>
+                float outputs:out
+            }
+
+            def Shader "FrontRaw"
+            {
+                uniform token info:id = "ND_multiply_float"
+                float inputs:in1.connect = </Root/Cube/DefaultMaterial.inputs:Reveal>
+                float inputs:in2 = 1.2
+                float outputs:out
+            }
+
+            def Shader "Front"
+            {
+                uniform token info:id = "ND_subtract_float"
+                float inputs:in1.connect = </Root/Cube/DefaultMaterial/FrontRaw.outputs:out>
+                float inputs:in2 = 0.1
+                float outputs:out
+            }
+
+            def Shader "FrontLow"
+            {
+                uniform token info:id = "ND_subtract_float"
+                float inputs:in1.connect = </Root/Cube/DefaultMaterial/Warped.outputs:out>
+                float inputs:in2 = 0.004
+                float outputs:out
+            }
+
+            def Shader "Shown"
+            {
+                uniform token info:id = "ND_smoothstep_float"
+                float inputs:high.connect = </Root/Cube/DefaultMaterial/Warped.outputs:out>
+                float inputs:in.connect = </Root/Cube/DefaultMaterial/Front.outputs:out>
+                float inputs:low.connect = </Root/Cube/DefaultMaterial/FrontLow.outputs:out>
+                float outputs:out
+            }
+
+            def Shader "Behind"
+            {
+                uniform token info:id = "ND_subtract_float"
+                float inputs:in1.connect = </Root/Cube/DefaultMaterial/Front.outputs:out>
+                float inputs:in2.connect = </Root/Cube/DefaultMaterial/Warped.outputs:out>
+                float outputs:out
+            }
+
+            def Shader "Inside"
+            {
+                uniform token info:id = "ND_smoothstep_float"
+                float inputs:high.connect = </Root/Cube/DefaultMaterial.inputs:GlowWidth>
+                float inputs:in.connect = </Root/Cube/DefaultMaterial/Behind.outputs:out>
+                float inputs:low = 0
+                float outputs:out
+            }
+
+            def Shader "Band"
+            {
+                uniform token info:id = "ND_subtract_float"
+                float inputs:in1 = 1
+                float inputs:in2.connect = </Root/Cube/DefaultMaterial/Inside.outputs:out>
+                float outputs:out
+            }
+
+            def Shader "BandStrength"
+            {
+                uniform token info:id = "ND_multiply_float"
+                float inputs:in1.connect = </Root/Cube/DefaultMaterial/Band.outputs:out>
+                float inputs:in2.connect = </Root/Cube/DefaultMaterial.inputs:GlowIntensity>
+                float outputs:out
+            }
+
+            def Shader "Glow"
+            {
+                uniform token info:id = "ND_multiply_color3FA"
+                color3f inputs:in1.connect = </Root/Cube/DefaultMaterial.inputs:GlowColor>
+                float inputs:in2.connect = </Root/Cube/DefaultMaterial/BandStrength.outputs:out>
+                color3f outputs:out
+            }
+
+            def Shader "Sky"
+            {
+                uniform token info:id = "ND_add_color3"
+                color3f inputs:in1.connect = </Root/Cube/DefaultMaterial/Gradient.outputs:out>
+                color3f inputs:in2.connect = </Root/Cube/DefaultMaterial/Glow.outputs:out>
+                color3f outputs:out
+            }
+
+            def Shader "UnlitSurface"
+            {
+                uniform token info:id = "ND__unlit_surfaceshader"
+                color3f inputs:color.connect = </Root/Cube/DefaultMaterial/Sky.outputs:out>
+                float inputs:opacity.connect = </Root/Cube/DefaultMaterial/Shown.outputs:out>
+                token outputs:out
+                float2 ui:nodegraph:node:pos = (93.5, 102.75)
+                int ui:nodegraph:node:stackingOrder = 15
+            }
+        }
+    }
+}
+

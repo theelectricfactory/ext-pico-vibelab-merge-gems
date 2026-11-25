@@ -1,0 +1,68 @@
+<resources>
+    <!-- The app's name is the brand: it is the same in every language. -->
+    <string name="app_name" translatable="false">Merge Gems</string>
+
+    <!--
+        Every text the panels draw. English is the default; the Simplified Chinese ones are in values-zh-rCN.
+        The bundled Chinese font holds only the characters that file uses: a new Chinese text needs its
+        characters added to the font files (res/font/noto_sans_sc_*).
+    -->
+
+    <!-- The tagline under the 3D title: the first part in white, the second in gold. -->
+    <string name="tagline_lead">Match. Merge. Make it</string>
+    <!-- Quoted, or Android drops the leading space. -->
+    <string name="tagline_highlight">" shine."</string>
+
+    <!-- Start panel. The double spaces open the title's letters out, as the design does; quoted, or Android
+         collapses them. -->
+    <string name="how_to_play">"HOW  TO  PLAY"</string>
+    <string name="step_throw">Hold the trigger, pull back and release.</string>
+    <string name="step_merge">Match gems to merge them.</string>
+    <string name="step_score">Beat your score, create combos, surprise yourself!</string>
+    <string name="start">START</string>
+
+    <!-- In play. -->
+    <string name="score">SCORE</string>
+    <string name="back_to_menu">BACK TO MENU</string>
+    <string name="hint_description">Pinch the gem and pull for force and direction. Release to throw!</string>
+
+    <!-- Game over. -->
+    <string name="game_over">"GAME  OVER"</string>
+    <string name="your_score">YOUR SCORE</string>
+    <string name="best_score">BEST SCORE</string>
+    <string name="top_gem">TOP GEM</string>
+    <string name="new_record">NEW RECORD!</string>
+    <string name="replay">REPLAY</string>
+
+    <!-- The gems, smallest first. -->
+    <string name="gem_rose_quartz">Rose quartz</string>
+    <string name="gem_citrine">Citrine</string>
+    <string name="gem_topaz">Topaz</string>
+    <string name="gem_sapphire">Sapphire</string>
+    <string name="gem_emerald">Emerald</string>
+    <string name="gem_ruby">Ruby</string>
+    <string name="gem_amethyst">Amethyst</string>
+    <string name="gem_diamond">Diamond</string>
+
+    <!-- The settings and exit buttons that are always there. -->
+    <string name="open_settings">Settings</string>
+    <string name="open_exit">Exit</string>
+
+    <!-- Settings panel. -->
+    <string name="settings">SETTINGS</string>
+    <string name="language">LANGUAGE</string>
+    <string name="sounds">SOUNDS</string>
+    <string name="music">MUSIC</string>
+    <string name="sky">SKY</string>
+    <string name="on">ON</string>
+    <string name="off">OFF</string>
+    <string name="done">DONE</string>
+
+    <!-- Exit confirmation. -->
+    <string name="exit_title">"EXIT  GAME?"</string>
+    <string name="exit_message">The game will close, and the run in progress will not be saved.</string>
+    <string name="exit_confirm">EXIT</string>
+    <string name="exit_cancel">CANCEL</string>
+    <string name="raise_game">Raise the game</string>
+    <string name="lower_game">Lower the game</string>
+</resources>

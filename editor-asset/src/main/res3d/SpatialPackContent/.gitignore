@@ -1,0 +1,10 @@
+.DS_Store
+
+# Spatial Editor project cache data
+.CacheData
+
+# Spatial Editor project library
+.Library
+
+# Spatial Editor per-user settings
+UserSettings/

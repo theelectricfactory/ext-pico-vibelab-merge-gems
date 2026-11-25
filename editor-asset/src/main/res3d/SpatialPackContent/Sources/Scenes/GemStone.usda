@@ -1,0 +1,945 @@
+#usda 1.0
+(
+    defaultPrim = "Root"
+    metersPerUnit = 1
+)
+
+def Xform "Root"
+{
+    def Xform "Cube"
+    {
+        def Material "DefaultMaterial" (
+            customData = {
+                bool applyToneMapping = 1
+                string blendingMode = "OPAQUE"
+                string cullingMode = "BACK"
+                bool depthTest = 1
+                bool depthWrite = 1
+                string materialType = "SHADER_GRAPH"
+                float opacityThreshold = 0
+                string shaderGraphGuid = "f735e1fa-1f7b-40a3-9cd2-1132dc067a27"
+            }
+        )
+        {
+            float inputs:BodyGlow = 0.55
+            float inputs:Dispersion = 0.03
+            float inputs:Eta = 0.6
+            float inputs:FacetMix = 0
+            asset inputs:Facets = @../Textures/GemFacets.jpg@
+            float inputs:FireStrength = 0.9
+            float inputs:Flash = 0
+            color3f inputs:GemColor = (0.78, 0.2, 0.45)
+            color3f inputs:GemLight = (1, 0.72, 0.88)
+            float inputs:GlintScale = 38
+            float inputs:GlintStrength = 2.2
+            float inputs:GlintThreshold = 0.5
+            float inputs:ReflectStrength = 0.85
+            asset inputs:SkyGradient = @../Textures/SkyGradient.png@
+            token outputs:mtlx:surface.connect = </Root/Cube/DefaultMaterial/UnlitSurface.outputs:out>
+            token outputs:spatial:vertex
+            float2 ui:nodegraph:subgraphOutputs:pos = (377.25, 102.75)
+
+            def Shader "NormalRaw"
+            {
+                uniform token info:id = "ND_normal_vector3"
+                string inputs:space = "world"
+                float3 outputs:out
+            }
+
+            def Shader "Normal"
+            {
+                uniform token info:id = "ND_normalize_vector3"
+                float3 inputs:in.connect = </Root/Cube/DefaultMaterial/NormalRaw.outputs:out>
+                float3 outputs:out
+            }
+
+            def Shader "ViewRaw"
+            {
+                uniform token info:id = "ND__viewdirection_vector3"
+                string inputs:space = "world"
+                float3 outputs:out
+            }
+
+            def Shader "View"
+            {
+                uniform token info:id = "ND_normalize_vector3"
+                float3 inputs:in.connect = </Root/Cube/DefaultMaterial/ViewRaw.outputs:out>
+                float3 outputs:out
+            }
+
+            def Shader "Incoming"
+            {
+                uniform token info:id = "ND_multiply_vector3FA"
+                float3 inputs:in1.connect = </Root/Cube/DefaultMaterial/View.outputs:out>
+                float inputs:in2 = -1
+                float3 outputs:out
+            }
+
+            def Shader "UV"
+            {
+                uniform token info:id = "ND_texcoord_vector2"
+                float2 outputs:out
+            }
+
+            def Shader "FacetImage"
+            {
+                uniform token info:id = "ND_image_color3"
+                asset inputs:file.connect = </Root/Cube/DefaultMaterial.inputs:Facets>
+                float2 inputs:texcoord.connect = </Root/Cube/DefaultMaterial/UV.outputs:out>
+                color3f outputs:out
+            }
+
+            def Shader "FacetTexture"
+            {
+                uniform token info:id = "ND_extract_color3"
+                color3f inputs:in.connect = </Root/Cube/DefaultMaterial/FacetImage.outputs:out>
+                int inputs:index = 0
+                float outputs:out
+            }
+
+            def Shader "ObjectNormalRaw"
+            {
+                uniform token info:id = "ND_normal_vector3"
+                string inputs:space = "object"
+                float3 outputs:out
+            }
+
+            def Shader "ObjectNormal"
+            {
+                uniform token info:id = "ND_normalize_vector3"
+                float3 inputs:in.connect = </Root/Cube/DefaultMaterial/ObjectNormalRaw.outputs:out>
+                float3 outputs:out
+            }
+
+            def Shader "FaceFacing"
+            {
+                uniform token info:id = "ND_dotproduct_vector3"
+                float3 inputs:in1.connect = </Root/Cube/DefaultMaterial/ObjectNormal.outputs:out>
+                float3 inputs:in2 = (0.3512, 0.8029, 0.4817)
+                float outputs:out
+            }
+
+            def Shader "FaceHalf"
+            {
+                uniform token info:id = "ND_multiply_float"
+                float inputs:in1.connect = </Root/Cube/DefaultMaterial/FaceFacing.outputs:out>
+                float inputs:in2 = 0.5
+                float outputs:out
+            }
+
+            def Shader "FaceLit"
+            {
+                uniform token info:id = "ND_add_float"
+                float inputs:in1.connect = </Root/Cube/DefaultMaterial/FaceHalf.outputs:out>
+                float inputs:in2 = 0.5
+                float outputs:out
+            }
+
+            def Shader "FaceShade"
+            {
+                uniform token info:id = "ND_power_float"
+                float inputs:in1.connect = </Root/Cube/DefaultMaterial/FaceLit.outputs:out>
+                float inputs:in2 = 1.6
+                float outputs:out
+            }
+
+            def Shader "InteriorRay"
+            {
+                uniform token info:id = "ND_refract_vector3"
+                float inputs:eta.connect = </Root/Cube/DefaultMaterial.inputs:Eta>
+                float3 inputs:in.connect = </Root/Cube/DefaultMaterial/Incoming.outputs:out>
+                float3 inputs:normal.connect = </Root/Cube/DefaultMaterial/Normal.outputs:out>
+                float3 outputs:out
+            }
+
+            def Shader "InteriorRayX"
+            {
+                uniform token info:id = "ND_extract_vector3"
+                float3 inputs:in.connect = </Root/Cube/DefaultMaterial/InteriorRay.outputs:out>
+                int inputs:index = 0
+                float outputs:out
+            }
+
+            def Shader "InteriorRayY"
+            {
+                uniform token info:id = "ND_extract_vector3"
+                float3 inputs:in.connect = </Root/Cube/DefaultMaterial/InteriorRay.outputs:out>
+                int inputs:index = 1
+                float outputs:out
+            }
+
+            def Shader "InteriorRayXY"
+            {
+                uniform token info:id = "ND_combine2_vector2"
+                float inputs:in1.connect = </Root/Cube/DefaultMaterial/InteriorRayX.outputs:out>
+                float inputs:in2.connect = </Root/Cube/DefaultMaterial/InteriorRayY.outputs:out>
+                float2 outputs:out
+            }
+
+            def Shader "InteriorRayScaled"
+            {
+                uniform token info:id = "ND_multiply_vector2FA"
+                float2 inputs:in1.connect = </Root/Cube/DefaultMaterial/InteriorRayXY.outputs:out>
+                float inputs:in2 = 0.5
+                float2 outputs:out
+            }
+
+            def Shader "InteriorPosition"
+            {
+                uniform token info:id = "ND_position_vector3"
+                string inputs:space = "object"
+                float3 outputs:out
+            }
+
+            def Shader "InteriorSpotX"
+            {
+                uniform token info:id = "ND_extract_vector3"
+                float3 inputs:in.connect = </Root/Cube/DefaultMaterial/InteriorPosition.outputs:out>
+                int inputs:index = 0
+                float outputs:out
+            }
+
+            def Shader "InteriorSpotY"
+            {
+                uniform token info:id = "ND_extract_vector3"
+                float3 inputs:in.connect = </Root/Cube/DefaultMaterial/InteriorPosition.outputs:out>
+                int inputs:index = 1
+                float outputs:out
+            }
+
+            def Shader "InteriorSpotXY"
+            {
+                uniform token info:id = "ND_combine2_vector2"
+                float inputs:in1.connect = </Root/Cube/DefaultMaterial/InteriorSpotX.outputs:out>
+                float inputs:in2.connect = </Root/Cube/DefaultMaterial/InteriorSpotY.outputs:out>
+                float2 outputs:out
+            }
+
+            def Shader "InteriorSpotScaled"
+            {
+                uniform token info:id = "ND_multiply_vector2FA"
+                float2 inputs:in1.connect = </Root/Cube/DefaultMaterial/InteriorSpotXY.outputs:out>
+                float inputs:in2 = 0.35
+                float2 outputs:out
+            }
+
+            def Shader "InteriorUVSum"
+            {
+                uniform token info:id = "ND_add_vector2"
+                float2 inputs:in1.connect = </Root/Cube/DefaultMaterial/InteriorRayScaled.outputs:out>
+                float2 inputs:in2.connect = </Root/Cube/DefaultMaterial/InteriorSpotScaled.outputs:out>
+                float2 outputs:out
+            }
+
+            def Shader "InteriorUV"
+            {
+                uniform token info:id = "ND_add_vector2FA"
+                float2 inputs:in1.connect = </Root/Cube/DefaultMaterial/InteriorUVSum.outputs:out>
+                float inputs:in2 = 0.5
+                float2 outputs:out
+            }
+
+            def Shader "InteriorImage"
+            {
+                uniform token info:id = "ND_image_color3"
+                asset inputs:file.connect = </Root/Cube/DefaultMaterial.inputs:Facets>
+                float2 inputs:texcoord.connect = </Root/Cube/DefaultMaterial/InteriorUV.outputs:out>
+                color3f outputs:out
+            }
+
+            def Shader "Interior"
+            {
+                uniform token info:id = "ND_extract_color3"
+                color3f inputs:in.connect = </Root/Cube/DefaultMaterial/InteriorImage.outputs:out>
+                int inputs:index = 0
+                float outputs:out
+            }
+
+            def Shader "FaceWeight"
+            {
+                uniform token info:id = "ND_multiply_float"
+                float inputs:in1.connect = </Root/Cube/DefaultMaterial/FaceShade.outputs:out>
+                float inputs:in2 = 0.45
+                float outputs:out
+            }
+
+            def Shader "FaceWeightLift"
+            {
+                uniform token info:id = "ND_add_float"
+                float inputs:in1.connect = </Root/Cube/DefaultMaterial/FaceWeight.outputs:out>
+                float inputs:in2 = 0.55
+                float outputs:out
+            }
+
+            def Shader "CutFacet"
+            {
+                uniform token info:id = "ND_multiply_float"
+                float inputs:in1.connect = </Root/Cube/DefaultMaterial/Interior.outputs:out>
+                float inputs:in2.connect = </Root/Cube/DefaultMaterial/FaceWeightLift.outputs:out>
+                float outputs:out
+            }
+
+            def Shader "Facet"
+            {
+                uniform token info:id = "ND_mix_float"
+                float inputs:bg.connect = </Root/Cube/DefaultMaterial/FacetTexture.outputs:out>
+                float inputs:fg.connect = </Root/Cube/DefaultMaterial/CutFacet.outputs:out>
+                float inputs:mix.connect = </Root/Cube/DefaultMaterial.inputs:FacetMix>
+                float outputs:out
+            }
+
+            def Shader "FacetShade"
+            {
+                uniform token info:id = "ND_multiply_float"
+                float inputs:in1.connect = </Root/Cube/DefaultMaterial/Facet.outputs:out>
+                float inputs:in2 = 0.95
+                float outputs:out
+            }
+
+            def Shader "FacetShadeLift"
+            {
+                uniform token info:id = "ND_add_float"
+                float inputs:in1.connect = </Root/Cube/DefaultMaterial/FacetShade.outputs:out>
+                float inputs:in2 = 0.3
+                float outputs:out
+            }
+
+            def Shader "BodyTint"
+            {
+                uniform token info:id = "ND_multiply_color3FA"
+                color3f inputs:in1.connect = </Root/Cube/DefaultMaterial.inputs:GemColor>
+                float inputs:in2.connect = </Root/Cube/DefaultMaterial/FacetShadeLift.outputs:out>
+                color3f outputs:out
+            }
+
+            def Shader "FacetHot"
+            {
+                uniform token info:id = "ND_power_float"
+                float inputs:in1.connect = </Root/Cube/DefaultMaterial/Facet.outputs:out>
+                float inputs:in2 = 4
+                float outputs:out
+            }
+
+            def Shader "FacetHotGlow"
+            {
+                uniform token info:id = "ND_multiply_float"
+                float inputs:in1.connect = </Root/Cube/DefaultMaterial/FacetHot.outputs:out>
+                float inputs:in2.connect = </Root/Cube/DefaultMaterial.inputs:BodyGlow>
+                float outputs:out
+            }
+
+            def Shader "BodyGlowColor"
+            {
+                uniform token info:id = "ND_multiply_color3FA"
+                color3f inputs:in1.connect = </Root/Cube/DefaultMaterial.inputs:GemLight>
+                float inputs:in2.connect = </Root/Cube/DefaultMaterial/FacetHotGlow.outputs:out>
+                color3f outputs:out
+            }
+
+            def Shader "Body"
+            {
+                uniform token info:id = "ND_add_color3"
+                color3f inputs:in1.connect = </Root/Cube/DefaultMaterial/BodyTint.outputs:out>
+                color3f inputs:in2.connect = </Root/Cube/DefaultMaterial/BodyGlowColor.outputs:out>
+                color3f outputs:out
+            }
+
+            def Shader "EtaRed"
+            {
+                uniform token info:id = "ND_subtract_float"
+                float inputs:in1.connect = </Root/Cube/DefaultMaterial.inputs:Eta>
+                float inputs:in2.connect = </Root/Cube/DefaultMaterial.inputs:Dispersion>
+                float outputs:out
+            }
+
+            def Shader "EtaBlue"
+            {
+                uniform token info:id = "ND_add_float"
+                float inputs:in1.connect = </Root/Cube/DefaultMaterial.inputs:Eta>
+                float inputs:in2.connect = </Root/Cube/DefaultMaterial.inputs:Dispersion>
+                float outputs:out
+            }
+
+            def Shader "RefractRed"
+            {
+                uniform token info:id = "ND_refract_vector3"
+                float inputs:eta.connect = </Root/Cube/DefaultMaterial/EtaRed.outputs:out>
+                float3 inputs:in.connect = </Root/Cube/DefaultMaterial/Incoming.outputs:out>
+                float3 inputs:normal.connect = </Root/Cube/DefaultMaterial/Normal.outputs:out>
+                float3 outputs:out
+            }
+
+            def Shader "FireRedFacing0"
+            {
+                uniform token info:id = "ND_dotproduct_vector3"
+                float3 inputs:in1.connect = </Root/Cube/DefaultMaterial/RefractRed.outputs:out>
+                float3 inputs:in2 = (0.451, 0.7517, 0.4811)
+                float outputs:out
+            }
+
+            def Shader "FireRedLight0"
+            {
+                uniform token info:id = "ND_smoothstep_float"
+                float inputs:high = 0.98
+                float inputs:in.connect = </Root/Cube/DefaultMaterial/FireRedFacing0.outputs:out>
+                float inputs:low = 0.93
+                float outputs:out
+            }
+
+            def Shader "FireRedFacing1"
+            {
+                uniform token info:id = "ND_dotproduct_vector3"
+                float3 inputs:in1.connect = </Root/Cube/DefaultMaterial/RefractRed.outputs:out>
+                float3 inputs:in2 = (-0.7162, 0.6353, -0.2888)
+                float outputs:out
+            }
+
+            def Shader "FireRedLight1"
+            {
+                uniform token info:id = "ND_smoothstep_float"
+                float inputs:high = 0.99
+                float inputs:in.connect = </Root/Cube/DefaultMaterial/FireRedFacing1.outputs:out>
+                float inputs:low = 0.94
+                float outputs:out
+            }
+
+            def Shader "FireRedFacing2"
+            {
+                uniform token info:id = "ND_dotproduct_vector3"
+                float3 inputs:in1.connect = </Root/Cube/DefaultMaterial/RefractRed.outputs:out>
+                float3 inputs:in2 = (0.1489, 0.2978, -0.943)
+                float outputs:out
+            }
+
+            def Shader "FireRedLight2"
+            {
+                uniform token info:id = "ND_smoothstep_float"
+                float inputs:high = 0.999
+                float inputs:in.connect = </Root/Cube/DefaultMaterial/FireRedFacing2.outputs:out>
+                float inputs:low = 0.95
+                float outputs:out
+            }
+
+            def Shader "FireRedLights01"
+            {
+                uniform token info:id = "ND_add_float"
+                float inputs:in1.connect = </Root/Cube/DefaultMaterial/FireRedLight0.outputs:out>
+                float inputs:in2.connect = </Root/Cube/DefaultMaterial/FireRedLight1.outputs:out>
+                float outputs:out
+            }
+
+            def Shader "FireRedLights"
+            {
+                uniform token info:id = "ND_add_float"
+                float inputs:in1.connect = </Root/Cube/DefaultMaterial/FireRedLights01.outputs:out>
+                float inputs:in2.connect = </Root/Cube/DefaultMaterial/FireRedLight2.outputs:out>
+                float outputs:out
+            }
+
+            def Shader "RefractGreen"
+            {
+                uniform token info:id = "ND_refract_vector3"
+                float inputs:eta.connect = </Root/Cube/DefaultMaterial.inputs:Eta>
+                float3 inputs:in.connect = </Root/Cube/DefaultMaterial/Incoming.outputs:out>
+                float3 inputs:normal.connect = </Root/Cube/DefaultMaterial/Normal.outputs:out>
+                float3 outputs:out
+            }
+
+            def Shader "FireGreenFacing0"
+            {
+                uniform token info:id = "ND_dotproduct_vector3"
+                float3 inputs:in1.connect = </Root/Cube/DefaultMaterial/RefractGreen.outputs:out>
+                float3 inputs:in2 = (0.451, 0.7517, 0.4811)
+                float outputs:out
+            }
+
+            def Shader "FireGreenLight0"
+            {
+                uniform token info:id = "ND_smoothstep_float"
+                float inputs:high = 0.98
+                float inputs:in.connect = </Root/Cube/DefaultMaterial/FireGreenFacing0.outputs:out>
+                float inputs:low = 0.93
+                float outputs:out
+            }
+
+            def Shader "FireGreenFacing1"
+            {
+                uniform token info:id = "ND_dotproduct_vector3"
+                float3 inputs:in1.connect = </Root/Cube/DefaultMaterial/RefractGreen.outputs:out>
+                float3 inputs:in2 = (-0.7162, 0.6353, -0.2888)
+                float outputs:out
+            }
+
+            def Shader "FireGreenLight1"
+            {
+                uniform token info:id = "ND_smoothstep_float"
+                float inputs:high = 0.99
+                float inputs:in.connect = </Root/Cube/DefaultMaterial/FireGreenFacing1.outputs:out>
+                float inputs:low = 0.94
+                float outputs:out
+            }
+
+            def Shader "FireGreenFacing2"
+            {
+                uniform token info:id = "ND_dotproduct_vector3"
+                float3 inputs:in1.connect = </Root/Cube/DefaultMaterial/RefractGreen.outputs:out>
+                float3 inputs:in2 = (0.1489, 0.2978, -0.943)
+                float outputs:out
+            }
+
+            def Shader "FireGreenLight2"
+            {
+                uniform token info:id = "ND_smoothstep_float"
+                float inputs:high = 0.999
+                float inputs:in.connect = </Root/Cube/DefaultMaterial/FireGreenFacing2.outputs:out>
+                float inputs:low = 0.95
+                float outputs:out
+            }
+
+            def Shader "FireGreenLights01"
+            {
+                uniform token info:id = "ND_add_float"
+                float inputs:in1.connect = </Root/Cube/DefaultMaterial/FireGreenLight0.outputs:out>
+                float inputs:in2.connect = </Root/Cube/DefaultMaterial/FireGreenLight1.outputs:out>
+                float outputs:out
+            }
+
+            def Shader "FireGreenLights"
+            {
+                uniform token info:id = "ND_add_float"
+                float inputs:in1.connect = </Root/Cube/DefaultMaterial/FireGreenLights01.outputs:out>
+                float inputs:in2.connect = </Root/Cube/DefaultMaterial/FireGreenLight2.outputs:out>
+                float outputs:out
+            }
+
+            def Shader "RefractBlue"
+            {
+                uniform token info:id = "ND_refract_vector3"
+                float inputs:eta.connect = </Root/Cube/DefaultMaterial/EtaBlue.outputs:out>
+                float3 inputs:in.connect = </Root/Cube/DefaultMaterial/Incoming.outputs:out>
+                float3 inputs:normal.connect = </Root/Cube/DefaultMaterial/Normal.outputs:out>
+                float3 outputs:out
+            }
+
+            def Shader "FireBlueFacing0"
+            {
+                uniform token info:id = "ND_dotproduct_vector3"
+                float3 inputs:in1.connect = </Root/Cube/DefaultMaterial/RefractBlue.outputs:out>
+                float3 inputs:in2 = (0.451, 0.7517, 0.4811)
+                float outputs:out
+            }
+
+            def Shader "FireBlueLight0"
+            {
+                uniform token info:id = "ND_smoothstep_float"
+                float inputs:high = 0.98
+                float inputs:in.connect = </Root/Cube/DefaultMaterial/FireBlueFacing0.outputs:out>
+                float inputs:low = 0.93
+                float outputs:out
+            }
+
+            def Shader "FireBlueFacing1"
+            {
+                uniform token info:id = "ND_dotproduct_vector3"
+                float3 inputs:in1.connect = </Root/Cube/DefaultMaterial/RefractBlue.outputs:out>
+                float3 inputs:in2 = (-0.7162, 0.6353, -0.2888)
+                float outputs:out
+            }
+
+            def Shader "FireBlueLight1"
+            {
+                uniform token info:id = "ND_smoothstep_float"
+                float inputs:high = 0.99
+                float inputs:in.connect = </Root/Cube/DefaultMaterial/FireBlueFacing1.outputs:out>
+                float inputs:low = 0.94
+                float outputs:out
+            }
+
+            def Shader "FireBlueFacing2"
+            {
+                uniform token info:id = "ND_dotproduct_vector3"
+                float3 inputs:in1.connect = </Root/Cube/DefaultMaterial/RefractBlue.outputs:out>
+                float3 inputs:in2 = (0.1489, 0.2978, -0.943)
+                float outputs:out
+            }
+
+            def Shader "FireBlueLight2"
+            {
+                uniform token info:id = "ND_smoothstep_float"
+                float inputs:high = 0.999
+                float inputs:in.connect = </Root/Cube/DefaultMaterial/FireBlueFacing2.outputs:out>
+                float inputs:low = 0.95
+                float outputs:out
+            }
+
+            def Shader "FireBlueLights01"
+            {
+                uniform token info:id = "ND_add_float"
+                float inputs:in1.connect = </Root/Cube/DefaultMaterial/FireBlueLight0.outputs:out>
+                float inputs:in2.connect = </Root/Cube/DefaultMaterial/FireBlueLight1.outputs:out>
+                float outputs:out
+            }
+
+            def Shader "FireBlueLights"
+            {
+                uniform token info:id = "ND_add_float"
+                float inputs:in1.connect = </Root/Cube/DefaultMaterial/FireBlueLights01.outputs:out>
+                float inputs:in2.connect = </Root/Cube/DefaultMaterial/FireBlueLight2.outputs:out>
+                float outputs:out
+            }
+
+            def Shader "Fire"
+            {
+                uniform token info:id = "ND_combine3_color3"
+                float inputs:in1.connect = </Root/Cube/DefaultMaterial/FireRedLights.outputs:out>
+                float inputs:in2.connect = </Root/Cube/DefaultMaterial/FireGreenLights.outputs:out>
+                float inputs:in3.connect = </Root/Cube/DefaultMaterial/FireBlueLights.outputs:out>
+                color3f outputs:out
+            }
+
+            def Shader "FireLit"
+            {
+                uniform token info:id = "ND_multiply_color3FA"
+                color3f inputs:in1.connect = </Root/Cube/DefaultMaterial/Fire.outputs:out>
+                float inputs:in2.connect = </Root/Cube/DefaultMaterial.inputs:FireStrength>
+                color3f outputs:out
+            }
+
+            def Shader "Inner"
+            {
+                uniform token info:id = "ND_add_color3"
+                color3f inputs:in1.connect = </Root/Cube/DefaultMaterial/Body.outputs:out>
+                color3f inputs:in2.connect = </Root/Cube/DefaultMaterial/FireLit.outputs:out>
+                color3f outputs:out
+            }
+
+            def Shader "Reflect"
+            {
+                uniform token info:id = "ND_reflect_vector3"
+                float3 inputs:in.connect = </Root/Cube/DefaultMaterial/Incoming.outputs:out>
+                float3 inputs:normal.connect = </Root/Cube/DefaultMaterial/Normal.outputs:out>
+                float3 outputs:out
+            }
+
+            def Shader "MirrorHeight"
+            {
+                uniform token info:id = "ND_extract_vector3"
+                float3 inputs:in.connect = </Root/Cube/DefaultMaterial/Reflect.outputs:out>
+                int inputs:index = 1
+                float outputs:out
+            }
+
+            def Shader "MirrorU"
+            {
+                uniform token info:id = "ND_multiply_float"
+                float inputs:in1.connect = </Root/Cube/DefaultMaterial/MirrorHeight.outputs:out>
+                float inputs:in2 = 0.5
+                float outputs:out
+            }
+
+            def Shader "MirrorU01"
+            {
+                uniform token info:id = "ND_add_float"
+                float inputs:in1.connect = </Root/Cube/DefaultMaterial/MirrorU.outputs:out>
+                float inputs:in2 = 0.5
+                float outputs:out
+            }
+
+            def Shader "MirrorUV"
+            {
+                uniform token info:id = "ND_combine2_vector2"
+                float inputs:in1.connect = </Root/Cube/DefaultMaterial/MirrorU01.outputs:out>
+                float inputs:in2 = 0.5
+                float2 outputs:out
+            }
+
+            def Shader "MirrorSky"
+            {
+                uniform token info:id = "ND_image_color3"
+                asset inputs:file.connect = </Root/Cube/DefaultMaterial.inputs:SkyGradient>
+                float2 inputs:texcoord.connect = </Root/Cube/DefaultMaterial/MirrorUV.outputs:out>
+                color3f outputs:out
+            }
+
+            def Shader "MirrorSkyDim"
+            {
+                uniform token info:id = "ND_multiply_color3FA"
+                color3f inputs:in1.connect = </Root/Cube/DefaultMaterial/MirrorSky.outputs:out>
+                float inputs:in2 = 0.55
+                color3f outputs:out
+            }
+
+            def Shader "MirrorFacing0"
+            {
+                uniform token info:id = "ND_dotproduct_vector3"
+                float3 inputs:in1.connect = </Root/Cube/DefaultMaterial/Reflect.outputs:out>
+                float3 inputs:in2 = (0.451, 0.7517, 0.4811)
+                float outputs:out
+            }
+
+            def Shader "MirrorLight0"
+            {
+                uniform token info:id = "ND_smoothstep_float"
+                float inputs:high = 0.98
+                float inputs:in.connect = </Root/Cube/DefaultMaterial/MirrorFacing0.outputs:out>
+                float inputs:low = 0.93
+                float outputs:out
+            }
+
+            def Shader "MirrorFacing1"
+            {
+                uniform token info:id = "ND_dotproduct_vector3"
+                float3 inputs:in1.connect = </Root/Cube/DefaultMaterial/Reflect.outputs:out>
+                float3 inputs:in2 = (-0.7162, 0.6353, -0.2888)
+                float outputs:out
+            }
+
+            def Shader "MirrorLight1"
+            {
+                uniform token info:id = "ND_smoothstep_float"
+                float inputs:high = 0.99
+                float inputs:in.connect = </Root/Cube/DefaultMaterial/MirrorFacing1.outputs:out>
+                float inputs:low = 0.94
+                float outputs:out
+            }
+
+            def Shader "MirrorFacing2"
+            {
+                uniform token info:id = "ND_dotproduct_vector3"
+                float3 inputs:in1.connect = </Root/Cube/DefaultMaterial/Reflect.outputs:out>
+                float3 inputs:in2 = (0.1489, 0.2978, -0.943)
+                float outputs:out
+            }
+
+            def Shader "MirrorLight2"
+            {
+                uniform token info:id = "ND_smoothstep_float"
+                float inputs:high = 0.999
+                float inputs:in.connect = </Root/Cube/DefaultMaterial/MirrorFacing2.outputs:out>
+                float inputs:low = 0.95
+                float outputs:out
+            }
+
+            def Shader "MirrorLights01"
+            {
+                uniform token info:id = "ND_add_float"
+                float inputs:in1.connect = </Root/Cube/DefaultMaterial/MirrorLight0.outputs:out>
+                float inputs:in2.connect = </Root/Cube/DefaultMaterial/MirrorLight1.outputs:out>
+                float outputs:out
+            }
+
+            def Shader "MirrorLights"
+            {
+                uniform token info:id = "ND_add_float"
+                float inputs:in1.connect = </Root/Cube/DefaultMaterial/MirrorLights01.outputs:out>
+                float inputs:in2.connect = </Root/Cube/DefaultMaterial/MirrorLight2.outputs:out>
+                float outputs:out
+            }
+
+            def Shader "MirrorLightsBright"
+            {
+                uniform token info:id = "ND_multiply_float"
+                float inputs:in1.connect = </Root/Cube/DefaultMaterial/MirrorLights.outputs:out>
+                float inputs:in2 = 1.6
+                float outputs:out
+            }
+
+            def Shader "MirrorWhite"
+            {
+                uniform token info:id = "ND_convert_float_color3"
+                float inputs:in.connect = </Root/Cube/DefaultMaterial/MirrorLightsBright.outputs:out>
+                color3f outputs:out
+            }
+
+            def Shader "Mirror"
+            {
+                uniform token info:id = "ND_add_color3"
+                color3f inputs:in1.connect = </Root/Cube/DefaultMaterial/MirrorSkyDim.outputs:out>
+                color3f inputs:in2.connect = </Root/Cube/DefaultMaterial/MirrorWhite.outputs:out>
+                color3f outputs:out
+            }
+
+            def Shader "InnerUnderMirror"
+            {
+                uniform token info:id = "ND_multiply_color3FA"
+                color3f inputs:in1.connect = </Root/Cube/DefaultMaterial/Inner.outputs:out>
+                float inputs:in2 = 0.5
+                color3f outputs:out
+            }
+
+            def Shader "MirrorOverInner"
+            {
+                uniform token info:id = "ND_add_color3"
+                color3f inputs:in1.connect = </Root/Cube/DefaultMaterial/InnerUnderMirror.outputs:out>
+                color3f inputs:in2.connect = </Root/Cube/DefaultMaterial/Mirror.outputs:out>
+                color3f outputs:out
+            }
+
+            def Shader "Fresnel"
+            {
+                uniform token info:id = "ND_fresneleffect_float"
+                float3 inputs:normal.connect = </Root/Cube/DefaultMaterial/Normal.outputs:out>
+                float inputs:power = 3
+                float3 inputs:viewdir.connect = </Root/Cube/DefaultMaterial/View.outputs:out>
+                float outputs:out
+            }
+
+            def Shader "MirrorWeight"
+            {
+                uniform token info:id = "ND_multiply_float"
+                float inputs:in1.connect = </Root/Cube/DefaultMaterial/Fresnel.outputs:out>
+                float inputs:in2.connect = </Root/Cube/DefaultMaterial.inputs:ReflectStrength>
+                float outputs:out
+            }
+
+            def Shader "MirrorWeightBase"
+            {
+                uniform token info:id = "ND_add_float"
+                float inputs:in1.connect = </Root/Cube/DefaultMaterial/MirrorWeight.outputs:out>
+                float inputs:in2 = 0.06
+                float outputs:out
+            }
+
+            def Shader "MirrorWeightClamped"
+            {
+                uniform token info:id = "ND_clamp_float"
+                float inputs:high = 1
+                float inputs:in.connect = </Root/Cube/DefaultMaterial/MirrorWeightBase.outputs:out>
+                float inputs:low = 0
+                float outputs:out
+            }
+
+            def Shader "Lit"
+            {
+                uniform token info:id = "ND_mix_color3"
+                color3f inputs:bg.connect = </Root/Cube/DefaultMaterial/Inner.outputs:out>
+                color3f inputs:fg.connect = </Root/Cube/DefaultMaterial/MirrorOverInner.outputs:out>
+                float inputs:mix.connect = </Root/Cube/DefaultMaterial/MirrorWeightClamped.outputs:out>
+                color3f outputs:out
+            }
+
+            def Shader "Position"
+            {
+                uniform token info:id = "ND_position_vector3"
+                string inputs:space = "object"
+                float3 outputs:out
+            }
+
+            def Shader "GlintPosition"
+            {
+                uniform token info:id = "ND_multiply_vector3FA"
+                float3 inputs:in1.connect = </Root/Cube/DefaultMaterial/Position.outputs:out>
+                float inputs:in2.connect = </Root/Cube/DefaultMaterial.inputs:GlintScale>
+                float3 outputs:out
+            }
+
+            def Shader "GlintSwing"
+            {
+                uniform token info:id = "ND_multiply_vector3FA"
+                float3 inputs:in1.connect = </Root/Cube/DefaultMaterial/Reflect.outputs:out>
+                float inputs:in2 = 3
+                float3 outputs:out
+            }
+
+            def Shader "GlintSample"
+            {
+                uniform token info:id = "ND_add_vector3"
+                float3 inputs:in1.connect = </Root/Cube/DefaultMaterial/GlintPosition.outputs:out>
+                float3 inputs:in2.connect = </Root/Cube/DefaultMaterial/GlintSwing.outputs:out>
+                float3 outputs:out
+            }
+
+            def Shader "GlintNoise"
+            {
+                uniform token info:id = "ND_noise3d_float"
+                float inputs:amplitude = 1
+                float inputs:pivot = 0
+                float3 inputs:position.connect = </Root/Cube/DefaultMaterial/GlintSample.outputs:out>
+                float outputs:out
+            }
+
+            def Shader "GlintTop"
+            {
+                uniform token info:id = "ND_add_float"
+                float inputs:in1.connect = </Root/Cube/DefaultMaterial.inputs:GlintThreshold>
+                float inputs:in2 = 0.08
+                float outputs:out
+            }
+
+            def Shader "GlintStar"
+            {
+                uniform token info:id = "ND_smoothstep_float"
+                float inputs:high.connect = </Root/Cube/DefaultMaterial/GlintTop.outputs:out>
+                float inputs:in.connect = </Root/Cube/DefaultMaterial/GlintNoise.outputs:out>
+                float inputs:low.connect = </Root/Cube/DefaultMaterial.inputs:GlintThreshold>
+                float outputs:out
+            }
+
+            def Shader "GlintCatch"
+            {
+                uniform token info:id = "ND_add_float"
+                float inputs:in1.connect = </Root/Cube/DefaultMaterial/MirrorLights.outputs:out>
+                float inputs:in2 = 0.35
+                float outputs:out
+            }
+
+            def Shader "GlintLit"
+            {
+                uniform token info:id = "ND_multiply_float"
+                float inputs:in1.connect = </Root/Cube/DefaultMaterial/GlintStar.outputs:out>
+                float inputs:in2.connect = </Root/Cube/DefaultMaterial/GlintCatch.outputs:out>
+                float outputs:out
+            }
+
+            def Shader "GlintBright"
+            {
+                uniform token info:id = "ND_multiply_float"
+                float inputs:in1.connect = </Root/Cube/DefaultMaterial/GlintLit.outputs:out>
+                float inputs:in2.connect = </Root/Cube/DefaultMaterial.inputs:GlintStrength>
+                float outputs:out
+            }
+
+            def Shader "Glint"
+            {
+                uniform token info:id = "ND_convert_float_color3"
+                float inputs:in.connect = </Root/Cube/DefaultMaterial/GlintBright.outputs:out>
+                color3f outputs:out
+            }
+
+            def Shader "FlashColor"
+            {
+                uniform token info:id = "ND_multiply_color3FA"
+                color3f inputs:in1.connect = </Root/Cube/DefaultMaterial.inputs:GemLight>
+                float inputs:in2.connect = </Root/Cube/DefaultMaterial.inputs:Flash>
+                color3f outputs:out
+            }
+
+            def Shader "WithGlints"
+            {
+                uniform token info:id = "ND_add_color3"
+                color3f inputs:in1.connect = </Root/Cube/DefaultMaterial/Lit.outputs:out>
+                color3f inputs:in2.connect = </Root/Cube/DefaultMaterial/Glint.outputs:out>
+                color3f outputs:out
+            }
+
+            def Shader "Final"
+            {
+                uniform token info:id = "ND_add_color3"
+                color3f inputs:in1.connect = </Root/Cube/DefaultMaterial/WithGlints.outputs:out>
+                color3f inputs:in2.connect = </Root/Cube/DefaultMaterial/FlashColor.outputs:out>
+                color3f outputs:out
+            }
+
+            def Shader "UnlitSurface"
+            {
+                uniform token info:id = "ND__unlit_surfaceshader"
+                color3f inputs:color.connect = </Root/Cube/DefaultMaterial/Final.outputs:out>
+                float inputs:opacity = 1
+                token outputs:out
+                float2 ui:nodegraph:node:pos = (93.5, 102.75)
+                int ui:nodegraph:node:stackingOrder = 15
+            }
+        }
+    }
+}
+
