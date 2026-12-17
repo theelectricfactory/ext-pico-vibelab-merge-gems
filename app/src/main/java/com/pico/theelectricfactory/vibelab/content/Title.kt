@@ -113,7 +113,7 @@ internal class TitleShine private constructor(private val looks: Map<String, Sha
 
     companion object {
         private const val BUNDLE = "asset://editor-asset.bundle"
-        private const val MATERIAL_PATH = "TitleShine/Root/Cube/DefaultMaterial"
+        private const val MATERIAL_PATH = "Scenes/TitleShine/Root/Cube/DefaultMaterial"
 
         /** The shader's parameters, named as in the graph. */
         private const val ART = "Art"

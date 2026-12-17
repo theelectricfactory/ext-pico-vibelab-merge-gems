@@ -117,7 +117,7 @@ internal class Skybox(private val material: ShaderGraphMaterial) {
 
         /** Where the shader graph lives in the Editor's bundle. */
         private const val BUNDLE = "asset://editor-asset.bundle"
-        private const val MATERIAL_PATH = "SkyReveal/Root/Cube/DefaultMaterial"
+        private const val MATERIAL_PATH = "Scenes/SkyReveal/Root/Cube/DefaultMaterial"
 
         /** The shader's parameters, named as in the graph. */
         private const val REVEAL = "Reveal"

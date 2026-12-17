@@ -9,8 +9,7 @@ pluginManagement {
         }
         mavenCentral()
         gradlePluginPortal()
-        // Required: every com.pico.spatial.* artifact and the com.pico.spatial.tools plugin
-        // resolve only from here.
+        // Required: every com.pico.spatial.* artifact resolves only from here.
         maven {
             url = uri("https://artifact.bytedance.com/repository/Volcengine")
             name = ""
@@ -31,4 +30,3 @@ dependencyResolutionManagement {
 
 rootProject.name = "mergegems"
 include(":app")
-include(":editor-asset")

@@ -53,7 +53,7 @@ private fun modelPath(file: String) = "asset://models/$file.glb"
 
 /** The stones' shader graph, in the Editor's bundle. */
 private const val STONE_BUNDLE = "asset://editor-asset.bundle"
-private const val STONE_MATERIAL = "GemStone/Root/Cube/DefaultMaterial"
+private const val STONE_MATERIAL = "Scenes/GemStone/Root/Cube/DefaultMaterial"
 
 /** How small the warm-up stones are drawn: well under a pixel, so they compile without being seen. */
 private const val WARM_UP_SCALE = 0.0005f

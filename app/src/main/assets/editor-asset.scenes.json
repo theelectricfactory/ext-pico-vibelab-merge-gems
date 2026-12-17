@@ -1,0 +1,737 @@
+{
+  "activeScenePath": "Sources/Scenes/TitleShine.usda",
+  "detail": "full",
+  "scenes": [
+    {
+      "bundlePath": "Sources/Scenes/GemStone.usda",
+      "container": {
+        "appContainer": "Stage",
+        "bounded": false,
+        "contentHost": null,
+        "coordinateSystem": "right-handed, meters",
+        "editorType": "Stage",
+        "isDefault": false,
+        "showUISample": false,
+        "sizeDp": null,
+        "sizeMeters": null,
+        "source": "editor-viewport-container-settings",
+        "spaceRequirement": "FullSpace",
+        "unit": "DevicePoint",
+        "usageHint": "Use Stage for immersive unbounded 3D content."
+      },
+      "entities": [
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:gemstone:Root/Cube",
+          "name": "Cube",
+          "parentPath": "Root",
+          "path": "Root/Cube",
+          "protocolEntityId": "entity_259370875982184490",
+          "resources": {},
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:gemstone:Root/Cube/DefaultMaterial",
+          "name": "DefaultMaterial",
+          "parentPath": "Root/Cube",
+          "path": "Root/Cube/DefaultMaterial",
+          "protocolEntityId": "entity_259370875982184491",
+          "resources": {},
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        }
+      ],
+      "entityCount": 2,
+      "guid": "dfad9c08-e09d-47aa-aa26-2d0fc3c2a836",
+      "hierarchy": [
+        {
+          "active": true,
+          "children": [
+            {
+              "active": true,
+              "children": [],
+              "entityId": "scene:gemstone:Root/Cube/DefaultMaterial",
+              "name": "DefaultMaterial",
+              "path": "Root/Cube/DefaultMaterial",
+              "protocolEntityId": "entity_259370875982184491",
+              "transform": {
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ]
+              },
+              "type": "Entity"
+            }
+          ],
+          "entityId": "scene:gemstone:Root/Cube",
+          "name": "Cube",
+          "path": "Root/Cube",
+          "protocolEntityId": "entity_259370875982184490",
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        }
+      ],
+      "id": "scene:gemstone",
+      "name": "GemStone",
+      "rootCount": 1,
+      "sourcePath": "Sources/Scenes/GemStone.usda",
+      "warnings": [],
+      "runtimeSceneKey": "Scenes/GemStone"
+    },
+    {
+      "bundlePath": "Sources/Scenes/GlossyBead.usda",
+      "container": {
+        "appContainer": "Stage",
+        "bounded": false,
+        "contentHost": null,
+        "coordinateSystem": "right-handed, meters",
+        "editorType": "Stage",
+        "isDefault": false,
+        "showUISample": false,
+        "sizeDp": null,
+        "sizeMeters": null,
+        "source": "editor-viewport-container-settings",
+        "spaceRequirement": "FullSpace",
+        "unit": "DevicePoint",
+        "usageHint": "Use Stage for immersive unbounded 3D content."
+      },
+      "entities": [
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:glossybead:Root/Cube",
+          "name": "Cube",
+          "parentPath": "Root",
+          "path": "Root/Cube",
+          "protocolEntityId": "entity_259370875982184499",
+          "resources": {},
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:glossybead:Root/Cube/DefaultMaterial",
+          "name": "DefaultMaterial",
+          "parentPath": "Root/Cube",
+          "path": "Root/Cube/DefaultMaterial",
+          "protocolEntityId": "entity_259370875982184500",
+          "resources": {},
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        }
+      ],
+      "entityCount": 2,
+      "guid": "08d666f3-5055-4ad6-82e4-b0bdd64f4282",
+      "hierarchy": [
+        {
+          "active": true,
+          "children": [
+            {
+              "active": true,
+              "children": [],
+              "entityId": "scene:glossybead:Root/Cube/DefaultMaterial",
+              "name": "DefaultMaterial",
+              "path": "Root/Cube/DefaultMaterial",
+              "protocolEntityId": "entity_259370875982184500",
+              "transform": {
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ]
+              },
+              "type": "Entity"
+            }
+          ],
+          "entityId": "scene:glossybead:Root/Cube",
+          "name": "Cube",
+          "path": "Root/Cube",
+          "protocolEntityId": "entity_259370875982184499",
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        }
+      ],
+      "id": "scene:glossybead",
+      "name": "GlossyBead",
+      "rootCount": 1,
+      "sourcePath": "Sources/Scenes/GlossyBead.usda",
+      "warnings": [],
+      "runtimeSceneKey": "Scenes/GlossyBead"
+    },
+    {
+      "bundlePath": "Sources/Scenes/MyScene.usda",
+      "container": {
+        "appContainer": "Stage",
+        "bounded": false,
+        "contentHost": null,
+        "coordinateSystem": "right-handed, meters",
+        "editorType": "Stage",
+        "isDefault": false,
+        "showUISample": false,
+        "sizeDp": null,
+        "sizeMeters": null,
+        "source": "editor-viewport-container-settings",
+        "spaceRequirement": "FullSpace",
+        "unit": "DevicePoint",
+        "usageHint": "Use Stage for immersive unbounded 3D content."
+      },
+      "entities": [
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:myscene:Root/Cube",
+          "name": "Cube",
+          "parentPath": "Root",
+          "path": "Root/Cube",
+          "protocolEntityId": "entity_259370875982184514",
+          "resources": {},
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              -0.5830079317092896,
+              -0.2749209403991699,
+              -0.05697154998779297,
+              0.7624136209487915
+            ],
+            "scale": [
+              0.9999999403953552,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:myscene:Root/Cube/DefaultMaterial",
+          "name": "DefaultMaterial",
+          "parentPath": "Root/Cube",
+          "path": "Root/Cube/DefaultMaterial",
+          "protocolEntityId": "entity_259370875982184515",
+          "resources": {},
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        }
+      ],
+      "entityCount": 2,
+      "guid": "67fb49ed-c52f-444c-8224-1c54dd172d33",
+      "hierarchy": [
+        {
+          "active": true,
+          "children": [
+            {
+              "active": true,
+              "children": [],
+              "entityId": "scene:myscene:Root/Cube/DefaultMaterial",
+              "name": "DefaultMaterial",
+              "path": "Root/Cube/DefaultMaterial",
+              "protocolEntityId": "entity_259370875982184515",
+              "transform": {
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ]
+              },
+              "type": "Entity"
+            }
+          ],
+          "entityId": "scene:myscene:Root/Cube",
+          "name": "Cube",
+          "path": "Root/Cube",
+          "protocolEntityId": "entity_259370875982184514",
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              -0.5830079317092896,
+              -0.2749209403991699,
+              -0.05697154998779297,
+              0.7624136209487915
+            ],
+            "scale": [
+              0.9999999403953552,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        }
+      ],
+      "id": "scene:myscene",
+      "name": "MyScene",
+      "rootCount": 1,
+      "sourcePath": "Sources/Scenes/MyScene.usda",
+      "warnings": [],
+      "runtimeSceneKey": "Scenes/MyScene"
+    },
+    {
+      "bundlePath": "Sources/Scenes/SkyReveal.usda",
+      "container": {
+        "appContainer": "Stage",
+        "bounded": false,
+        "contentHost": null,
+        "coordinateSystem": "right-handed, meters",
+        "editorType": "Stage",
+        "isDefault": false,
+        "showUISample": false,
+        "sizeDp": null,
+        "sizeMeters": null,
+        "source": "editor-viewport-container-settings",
+        "spaceRequirement": "FullSpace",
+        "unit": "DevicePoint",
+        "usageHint": "Use Stage for immersive unbounded 3D content."
+      },
+      "entities": [
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:skyreveal:Root/Cube",
+          "name": "Cube",
+          "parentPath": "Root",
+          "path": "Root/Cube",
+          "protocolEntityId": "entity_259370875982184523",
+          "resources": {},
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:skyreveal:Root/Cube/DefaultMaterial",
+          "name": "DefaultMaterial",
+          "parentPath": "Root/Cube",
+          "path": "Root/Cube/DefaultMaterial",
+          "protocolEntityId": "entity_259370875982184524",
+          "resources": {},
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        }
+      ],
+      "entityCount": 2,
+      "guid": "7fc8b245-1fbe-4530-a9c3-766b90adb878",
+      "hierarchy": [
+        {
+          "active": true,
+          "children": [
+            {
+              "active": true,
+              "children": [],
+              "entityId": "scene:skyreveal:Root/Cube/DefaultMaterial",
+              "name": "DefaultMaterial",
+              "path": "Root/Cube/DefaultMaterial",
+              "protocolEntityId": "entity_259370875982184524",
+              "transform": {
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ]
+              },
+              "type": "Entity"
+            }
+          ],
+          "entityId": "scene:skyreveal:Root/Cube",
+          "name": "Cube",
+          "path": "Root/Cube",
+          "protocolEntityId": "entity_259370875982184523",
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        }
+      ],
+      "id": "scene:skyreveal",
+      "name": "SkyReveal",
+      "rootCount": 1,
+      "sourcePath": "Sources/Scenes/SkyReveal.usda",
+      "warnings": [],
+      "runtimeSceneKey": "Scenes/SkyReveal"
+    },
+    {
+      "bundlePath": "Sources/Scenes/TitleShine.usda",
+      "container": {
+        "appContainer": "Stage",
+        "bounded": false,
+        "contentHost": null,
+        "coordinateSystem": "right-handed, meters",
+        "editorType": "Stage",
+        "isDefault": false,
+        "showUISample": false,
+        "sizeDp": null,
+        "sizeMeters": null,
+        "source": "editor-viewport-container-settings",
+        "spaceRequirement": "FullSpace",
+        "unit": "DevicePoint",
+        "usageHint": "Use Stage for immersive unbounded 3D content."
+      },
+      "entities": [
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:titleshine:Root/Cube",
+          "name": "Cube",
+          "parentPath": "Root",
+          "path": "Root/Cube",
+          "protocolEntityId": "entity_259370875982184479",
+          "resources": {},
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:titleshine:Root/Cube/DefaultMaterial",
+          "name": "DefaultMaterial",
+          "parentPath": "Root/Cube",
+          "path": "Root/Cube/DefaultMaterial",
+          "protocolEntityId": "entity_259370875982184480",
+          "resources": {},
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        }
+      ],
+      "entityCount": 2,
+      "guid": "d6310c42-0fff-4424-b411-cb9a5f255903",
+      "hierarchy": [
+        {
+          "active": true,
+          "children": [
+            {
+              "active": true,
+              "children": [],
+              "entityId": "scene:titleshine:Root/Cube/DefaultMaterial",
+              "name": "DefaultMaterial",
+              "path": "Root/Cube/DefaultMaterial",
+              "protocolEntityId": "entity_259370875982184480",
+              "transform": {
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ]
+              },
+              "type": "Entity"
+            }
+          ],
+          "entityId": "scene:titleshine:Root/Cube",
+          "name": "Cube",
+          "path": "Root/Cube",
+          "protocolEntityId": "entity_259370875982184479",
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        }
+      ],
+      "id": "scene:titleshine",
+      "name": "TitleShine",
+      "rootCount": 1,
+      "sourcePath": "Sources/Scenes/TitleShine.usda",
+      "warnings": [],
+      "runtimeSceneKey": "Scenes/TitleShine"
+    }
+  ],
+  "schemaVersion": "0.1",
+  "scope": "bundle_scenes",
+  "source": "pack_editor_bundle",
+  "sourceTool": "export_bundle_scene_manifest",
+  "warnings": [],
+  "runtimeSceneRoot": "Sources"
+}

@@ -90,7 +90,7 @@ internal class GlossKit private constructor(private val material: ShaderGraphMat
 
     companion object {
         private const val BUNDLE = "asset://editor-asset.bundle"
-        private const val MATERIAL_PATH = "GlossyBead/Root/Cube/DefaultMaterial"
+        private const val MATERIAL_PATH = "Scenes/GlossyBead/Root/Cube/DefaultMaterial"
         private const val TINT = "Tint"
         private const val HEAD_FORWARD = "HeadForward"
 
